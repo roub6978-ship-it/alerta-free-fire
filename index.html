@@ -1,380 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alerta Free Fire - Halloween</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080711">
+<title>VJK AI | Neon Intelligence</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#070707;color:white}
-header{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.65)),linear-gradient(135deg,#ff6a00,#7b1500,#160016);padding:30px 20px;text-align:center;box-shadow:0 5px 25px #ff5a003d}
-header h1{font-size:28px;font-weight:900}
-header p{margin-top:8px;color:#ffd4b5}
-.container{max-width:680px;margin:auto;padding:20px}
-.status{background:#141414;border:1px solid #2b2b2b;border-radius:15px;padding:17px;margin-bottom:18px}
-.status span{color:#00ff73;font-weight:bold}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:22px 10px;text-align:center;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#ff6500}
-.card .icon{font-size:32px;margin-bottom:8px}
-#eventos{display:none}
-.eventos-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.eventos-header h2{font-size:23px}
-.voltar{border:1px solid #333;background:#191919;color:white;padding:9px 13px;border-radius:9px;cursor:pointer}
-.halloween{border-radius:18px;padding:25px 20px;margin-bottom:18px;background:radial-gradient(circle at 85% 20%,#ff8a00 0,transparent 20%),linear-gradient(135deg,#321000,#160016,#050505);border:1px solid #7b3b00;box-shadow:0 0 25px #ff650022}
-.halloween .emoji{font-size:42px}.halloween h2{color:#ff8a00;margin:7px 0}.halloween p{color:#bbb;line-height:1.5}
-.contador{margin-top:17px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.tempo{background:#080808cc;border:1px solid #402000;border-radius:9px;text-align:center;padding:10px 4px}
-.tempo strong{display:block;font-size:21px;color:#ff7b00}.tempo small{color:#777}
-.filtros{display:flex;gap:7px;overflow-x:auto;margin-bottom:18px}
-.filtro{white-space:nowrap;background:#151515;border:1px solid #333;color:#aaa;padding:9px 13px;border-radius:20px;cursor:pointer}
-.filtro.ativo{background:#ff5a00;border-color:#ff5a00;color:white}
-.evento{background:#141414;border:1px solid #292929;border-radius:15px;margin-bottom:15px;overflow:hidden}
-.evento-imagem{width:100%;height:300px;background:#050505;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #292929}
-.evento-imagem img{width:100%;height:100%;object-fit:contain;display:block}
-.banner{padding:22px;background:linear-gradient(135deg,#ff6500,#5e1700)}
-.banner.roxo{background:linear-gradient(135deg,#7c2cff,#250044)}
-.banner.verde{background:linear-gradient(135deg,#08783e,#002f1a)}
-.banner.vermelho{background:linear-gradient(135deg,#c40000,#350000)}
-.banner h3{font-size:20px;margin-bottom:5px}.banner p{color:#ddd}
-.info{padding:16px}.info p{color:#aaa;line-height:1.5;font-size:14px}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.tag{background:#242424;color:#ddd;border-radius:6px;padding:5px 8px;font-size:12px}
-.btn{width:100%;padding:12px;background:#ff5800;color:white;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
-.btn:hover{background:#ff7200}
-.alert{background:#151515;border-left:4px solid #ff5800;border-radius:10px;padding:16px;margin-top:18px}
-.alert p{color:#999;margin-top:6px;font-size:14px}
-.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202020;border:1px solid #ff5a00;border-radius:10px;padding:14px 18px;width:90%;max-width:420px;text-align:center;z-index:20}
-footer{text-align:center;color:#555;padding:30px 10px;font-size:12px}
-@media(max-width:500px){.evento-imagem{height:360px}.cards{gap:9px}.container{padding:14px}}
-
-.influenciador{
-  background:
-    radial-gradient(circle at 90% 10%,#ff650044,transparent 28%),
-    linear-gradient(135deg,#1b0b00,#151515,#090909);
-  border:1px solid #633000;
-  border-radius:18px;
-  padding:24px 20px;
-  margin-top:20px;
-  box-shadow:0 0 25px #ff650018;
-}
-.influenciador-icon{font-size:38px;margin-bottom:8px}
-.influenciador h2{color:#ff8a00;font-size:23px;margin-bottom:7px}
-.influenciador h3{font-size:17px;line-height:1.35;margin-bottom:10px}
-.influenciador p{color:#aaa;line-height:1.55;font-size:14px;margin-bottom:15px}
-
-.texto-gigante{margin-top:14px}.texto-gigante p{color:#aaa;line-height:1.7;font-size:14px;margin-bottom:16px}.texto-gigante h4{color:#ff8a00;font-size:17px;line-height:1.35;margin:20px 0 8px}.metas,.passos-pro{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 20px}.metas div,.passos-pro div{background:#0d0d0d;border:1px solid #292929;border-radius:11px;padding:13px}.metas strong,.passos-pro strong{display:block;color:#ff7b00;margin-bottom:5px}.metas span,.passos-pro span{display:block;color:#999;font-size:12px;line-height:1.45}.fonte-oficial{background:#0c0c0c;border-left:3px solid #ff6500;padding:13px 12px;border-radius:8px}.jogador-pro{background:radial-gradient(circle at 10% 5%,#7c2cff33,transparent 27%),linear-gradient(135deg,#080016,#151515,#080808);border:1px solid #3e1b67;border-radius:18px;padding:24px 20px;margin-top:20px;box-shadow:0 0 25px #7c2cff18}.jogador-icon{font-size:38px;margin-bottom:8px}.jogador-pro h2{color:#c08aff;font-size:23px;line-height:1.25;margin-bottom:7px}.jogador-pro h3{font-size:17px;line-height:1.35;margin-bottom:10px}.jogador-pro .texto-gigante h4{color:#c08aff}.jogador-pro .btn{background:#7c2cff}.jogador-pro .btn:hover{background:#944cff}@media(max-width:500px){.metas,.passos-pro{grid-template-columns:1fr}}
-
-
-
-.mudancas{
-  background:
-    radial-gradient(circle at 90% 10%,#ff650044,transparent 28%),
-    linear-gradient(135deg,#160b00,#151515,#090909);
-  border:1px solid #633000;
-  border-radius:18px;
-  padding:24px 20px;
-  margin-top:20px;
-  box-shadow:0 0 25px #ff650018;
-}
-.mudancas-icon{font-size:38px;margin-bottom:8px}
-.mudancas h2{color:#ff8a00;font-size:23px;margin-bottom:7px}
-.mudancas h3{font-size:17px;line-height:1.35;margin-bottom:14px}
-.mudancas-intro{color:#aaa;line-height:1.6;font-size:14px;margin-bottom:15px}
-.atualizacao{
-  background:#0d0d0d;
-  border:1px solid #292929;
-  border-radius:12px;
-  padding:15px;
-  margin-top:12px;
-}
-.atualizacao h4{color:#ff8a00;font-size:16px;line-height:1.35;margin-bottom:7px}
-.atualizacao p{color:#aaa;line-height:1.6;font-size:14px}
-.atualizacao ul{margin:9px 0 0 18px;color:#999}
-.atualizacao li{margin:6px 0;line-height:1.5;font-size:14px}
-.status-atualizacao{
-  display:inline-block;
-  margin-top:10px;
-  background:#242424;
-  color:#ddd;
-  border-radius:6px;
-  padding:5px 8px;
-  font-size:12px;
-}
-.alerta-fonte{
-  margin-top:16px;
-  background:#0c0c0c;
-  border-left:3px solid #ff6500;
-  padding:13px 12px;
-  border-radius:8px;
-  color:#999;
-  line-height:1.55;
-  font-size:13px;
-}
-
-
-.cards .card:last-child{
-  grid-column:1/-1;
-  padding:28px 16px;
-  background:linear-gradient(135deg,#2a1100,#151515 55%,#241000);
-  border:2px solid #ff6500;
-  box-shadow:0 0 18px #ff650044, inset 0 0 18px #ff650011;
-  position:relative;
-}
-.cards .card:last-child::after{
-  content:'CLIQUE PARA VER';
-  display:block;
-  width:max-content;
-  margin:13px auto 0;
-  padding:6px 11px;
-  border-radius:999px;
-  background:#ff6500;
-  color:white;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.4px;
-}
-.cards .card:last-child:hover{
-  transform:translateY(-5px) scale(1.01);
-  border-color:#ff8a00;
-  box-shadow:0 0 28px #ff650066, inset 0 0 22px #ff650018;
-}
-.cards .card:last-child .icon{font-size:40px}
-.cards .card:last-child h3{font-size:21px;color:#fff}
-#atualizacoes .mudancas{margin-bottom:0}
-#atualizacoes .mudancas h3{font-size:19px;line-height:1.45;color:#f0f0f0}
-#atualizacoes .mudancas-intro{color:#d6d6d6;font-size:16px;line-height:1.7}
-#atualizacoes .atualizacao{padding:17px;margin-top:14px}
-#atualizacoes .atualizacao h4{font-size:18px;line-height:1.4;color:#ff9b22}
-#atualizacoes .atualizacao p{color:#e0e0e0;font-size:16px;line-height:1.75}
-#atualizacoes .atualizacao ul{color:#d8d8d8}
-#atualizacoes .atualizacao li{font-size:16px;line-height:1.65;margin:7px 0}
-#atualizacoes .status-atualizacao{color:#f5f5f5;font-size:13px;padding:6px 10px}
-#atualizacoes .alerta-fonte{color:#d8d8d8;font-size:15px;line-height:1.7}
-
-.botao-atualizacoes{
-  margin:24px 0 8px;
-  padding:30px 18px;
-  text-align:center;
-  cursor:pointer;
-  border:2px solid #ff6500;
-  border-radius:22px;
-  background:linear-gradient(135deg,#211000,#151515 55%,#281200);
-  box-shadow:0 0 22px #ff650044,inset 0 0 24px #ff650012;
-  transition:.2s;
-}
-.botao-atualizacoes:hover{
-  transform:translateY(-4px);
-  border-color:#ff9a00;
-  box-shadow:0 0 32px #ff650066,inset 0 0 28px #ff650018;
-}
-.botao-atualizacoes-icon{font-size:46px;margin-bottom:9px}
-.botao-atualizacoes h2{font-size:24px;margin-bottom:13px;color:#fff}
-.botao-atualizacoes span{
-  display:inline-block;
-  padding:8px 14px;
-  border-radius:999px;
-  background:#ff6500;
-  color:#fff;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-
+:root{color-scheme:dark;--bg:#080711;--panel:#100f1d;--panel2:#151326;--line:#292541;--text:#f5f2ff;--muted:#aaa4c4;--purple:#a855f7;--blue:#38bdf8;--pink:#ec4899}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#261044 0,transparent 35%),radial-gradient(ellipse at 100% 80%,#071e3a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:1440px;margin:auto;padding:22px;min-height:100vh;display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#0d0b18cc;backdrop-filter:blur(14px);border-radius:18px;padding:14px 18px;box-shadow:0 0 35px #8b5cf622}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:white;font-weight:900;font-size:18px;box-shadow:0 0 24px #8b5cf688}.brand h1{font-size:17px;margin:0;letter-spacing:.12em}.brand small{color:var(--muted);display:block;font-size:11px;letter-spacing:.18em}
+.status{color:#86efac;font-size:12px;border:1px solid #166534;border-radius:99px;padding:6px 10px;background:#052e162e}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:18px;flex:1;min-height:600px}
+.panel{border:1px solid var(--line);background:linear-gradient(160deg,#121020ee,#0d0c18ee);border-radius:20px;overflow:hidden;box-shadow:0 15px 60px #0005}
+.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head strong{font-size:13px;letter-spacing:.12em}.eyebrow{color:var(--muted);font-size:11px}
+.chat{display:flex;flex-direction:column;min-height:0}.messages{padding:22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.msg{max-width:88%;padding:13px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:linear-gradient(120deg,#6d28d9,#2563eb);box-shadow:0 0 24px #7c3aed33}.msg.assistant{align-self:flex-start;background:#19172a;border:1px solid #302b4c;color:#eeeaff}.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080711;padding:12px;border-radius:10px;overflow:auto}.msg code{font-family:ui-monospace,monospace;color:#a5f3fc}
+.composer{padding:15px;border-top:1px solid var(--line);display:flex;gap:10px;background:#0b0a15}.composer textarea{resize:vertical;min-height:52px;max-height:150px;flex:1;background:#151326;border:1px solid #383153;border-radius:13px;padding:13px;color:var(--text);font:inherit;outline:none}.composer textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}
+button{border:0;border-radius:12px;padding:0 18px;background:linear-gradient(130deg,var(--purple),#2563eb);color:white;font-weight:750;cursor:pointer;box-shadow:0 0 20px #7c3aed44}button:disabled{opacity:.5;cursor:wait}.secondary{background:#201d33;border:1px solid #3a3458;box-shadow:none;padding:8px 12px;font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}.hint{font-size:12px;color:var(--muted);padding:0 18px 16px}
+.workspace{display:flex;flex-direction:column;min-height:0}.tabs{display:flex;gap:6px}.tab{padding:7px 11px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none;font-size:12px}.tab.active{color:white;border-color:#55417c;background:#251b3b}
+.editor{width:100%;flex:1;min-height:300px;resize:none;border:0;outline:0;background:#090812;color:#c4f1ff;padding:18px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.preview-wrap{height:42%;min-height:220px;border-top:1px solid var(--line);display:flex;flex-direction:column}.preview-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.preview{border:0;background:white;flex:1;width:100%}
+footer{color:#827c9d;text-align:center;font-size:11px;padding:2px}
+@media(max-width:850px){.app{padding:12px}main{grid-template-columns:1fr;min-height:0}.panel{min-height:520px}.workspace{min-height:650px}.chat{min-height:620px}.status{display:none}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🎃 ALERTA FREE FIRE</h1>
-<p>Central de eventos e novidades</p>
-</header>
-
-<div class="container">
-<div id="inicio">
-<div class="status">🟢 Sistema: <span>Online</span><br>🎃 Temporada: <span>Halloween</span></div>
-<div class="cards">
-<div class="card" onclick="abrirEventos()"><div class="icon">🎃</div><h3>Eventos</h3></div>
-<div class="card" onclick="mensagem('🎁 Área de recompensas selecionada!')"><div class="icon">🎁</div><h3>Recompensas</h3></div>
-<div class="card" onclick="mensagem('📰 Confira as novidades oficiais!')"><div class="icon">📰</div><h3>Notícias</h3></div>
-<div class="card" onclick="notificacoes()"><div class="icon">🔔</div><h3>Alertas</h3></div>
-<div class="card" onclick="abrirAtualizacoes()"><div class="icon">🚀</div><h3>Próximas atualizações</h3></div>
-
-
-</div>
-<div class="alert"><b>🎃 Próximo evento temático</b><p>Confira abaixo os visuais adicionados à área de eventos.</p></div>
-</div>
-
-<div id="eventos">
-<div class="eventos-header"><h2>🎃 Halloween</h2><button class="voltar" onclick="voltar()">← Voltar</button></div>
-
-<div class="halloween">
-<div class="emoji">🎃👻🦇</div>
-<h2>Próximo Halloween</h2>
-<p>Central especial para acompanhar eventos, missões, recompensas e novidades temáticas.</p>
-<div class="contador">
-<div class="tempo"><strong id="dias">00</strong><small>Dias</small></div>
-<div class="tempo"><strong id="horas">00</strong><small>Horas</small></div>
-<div class="tempo"><strong id="minutos">00</strong><small>Min</small></div>
-<div class="tempo"><strong id="segundos">00</strong><small>Seg</small></div>
-</div>
-</div>
-
-<div class="filtros">
-<button class="filtro ativo" onclick="filtrar('todos',this)">Todos</button>
-<button class="filtro" onclick="filtrar('missao',this)">🎯 Missões</button>
-<button class="filtro" onclick="filtrar('recompensa',this)">🎁 Recompensas</button>
-<button class="filtro" onclick="filtrar('especial',this)">⭐ Especiais</button>
-</div>
-
-<div class="evento" data-tipo="missao">
-<div class="evento-imagem"><img src="imagens/visual-01.jpg" alt="Pacote Macabro Free Fire"></div>
-<div class="banner"><h3>🎃 Pacote Macabro</h3><p>Conteúdo temático</p></div>
-<div class="info"><p>Imagem adicionada à área de eventos para destacar o visual de Halloween.</p><div class="tags"><span class="tag">🎃 Halloween</span><span class="tag">🎯 Missões</span><span class="tag">🔥 Visual</span></div><button class="btn" onclick="acompanhar('Pacote Macabro')">🔔 Acompanhar</button></div>
-</div>
-
-<div class="evento" data-tipo="recompensa">
-<div class="evento-imagem"><img src="imagens/visual-02.jpg" alt="Arma macabra de Halloween"></div>
-<div class="banner roxo"><h3>👻 Arma Macabra</h3><p>Evento temático</p></div>
-<div class="info"><p>Imagem do cenário adicionada como destaque para o evento especial.</p><div class="tags"><span class="tag">👻 Fantasmas</span><span class="tag">🎁 Recompensas</span></div><button class="btn" onclick="acompanhar('Arma Macabra')">🔔 Acompanhar</button></div>
-</div>
-
-<div class="evento" data-tipo="especial">
-<div class="evento-imagem"><img src="imagens/visual-03.jpg" alt="Emote Poder Sinistro"></div>
-<div class="banner verde"><h3>⭐ Poder Sinistro</h3><p>Emote especial</p></div>
-<div class="info"><p>Emote mostrado nas imagens enviadas, apresentado como destaque especial.</p><div class="tags"><span class="tag">⭐ Especial</span><span class="tag">🦇 Halloween</span></div><button class="btn" onclick="acompanhar('Poder Sinistro')">🔔 Acompanhar</button></div>
-</div>
-
-<div class="evento" data-tipo="recompensa">
-<div class="evento-imagem"><img src="imagens/visual-04.jpg" alt="Arma temática de Halloween"></div>
-<div class="banner vermelho"><h3>🎁 Cena Assombrada</h3><p>Novo item</p></div>
-<div class="info"><p>Item mostrado nas imagens enviadas, adicionado à seção de recompensas.</p><div class="tags"><span class="tag">🎁 Item</span><span class="tag">💀 Halloween</span></div><button class="btn" onclick="acompanhar('Cena Assombrada')">🔔 Acompanhar</button></div>
-</div>
-
-<div class="alert"><b>⚠️ Importante</b><p>As imagens foram adicionadas conforme o material enviado. Datas e recompensas oficiais devem ser confirmadas pela Garena.</p></div>
-</div>
-</div>
-
-
-
-
-
-<div id="atualizacoes" style="display:none">
-<div class="eventos-header"><h2>🚀 Próximas atualizações</h2><button class="voltar" onclick="voltarAtualizacoes()">← Voltar</button></div>
-
-<section class="mudancas" style="margin-top:0">
-  <div class="mudancas-icon">🛠️🔄</div>
-  <h2>🔥 Novidades e próximas atualizações Free Fire</h2>
-  <h3>O que já está ativo, o que continua e o que vem por aí</h3>
-  <p class="mudancas-intro">Confira os conteúdos de outubro que você mandou, organizados em cards personalizados.</p>
-
-  <div class="atualizacao"><h4>🔫 OB55 — Arsenal que mudou o meta</h4><p><b>M7</b> (rifle de assalto), <b>Skorp</b> (SMG), <b>RPK</b> (LMG) e <b>Hawk</b> (sniper) chegaram com novo sistema de recoil e já estão influenciando o meta.</p><span class="status-atualizacao">🟢 Já ativo</span></div>
-
-  <div class="atualizacao"><h4>🌪️ Caos no Battle Royale — Eventos aleatórios</h4><p><b>Peak Mania, Razing Storm, Weapon Surge, Airdrops? Meteors!, Black Friday</b> com máquinas de vending com desconto e outros eventos continuam aparecendo nas partidas.</p><span class="status-atualizacao">🟢 Continuam rolando</span></div>
-
-  <div class="atualizacao"><h4>🍥 Naruto Shippuden — A invasão da Nove-Caudas</h4><p><b>Chapter One: Nine Tails Strikes</b> fica ativo até <b>15 de outubro</b>, com Vila da Folha, eventos da Nove-Caudas no mapa, ninjutsus, Reanimation, Gamakichi e recompensas temáticas.</p><span class="status-atualizacao">⏳ Até 15 de outubro</span></div>
-
-  <div class="atualizacao"><h4>🦉 Passe Booyah — Guardiões do Oeste</h4><p>Tema de coruja/falcão (<b>Duty Hoots</b>), de <b>1º a 31 de outubro</b> ou até 1º de novembro em alguns servidores. Premium: <b>300 diamantes</b>. Premium Plus: <b>800 diamantes</b>.</p><ul><li>Conjunto Coruja do Oeste — nível 1</li><li>G36 - Disparo do Oeste</li><li>Parede de Gel - Coruja do Oeste</li><li>Conjunto Falcão do Oeste — nível 100</li></ul><span class="status-atualizacao">🟢 Em andamento</span></div>
-
-  <div class="atualizacao"><h4>🥷 Estratégia Ninja — Arsenal Atualizado</h4><p>Até <b>16 de outubro</b>. Causar dano no CS Ranqueado libera skins temporárias e recompensas.</p><ul><li>M7 - Rin</li><li>Skorp - Órion</li><li>Harpia - Skyler</li><li>RPK - Steffie</li><li>Ouro + Pacote de Voz Jiraiya</li></ul><span class="status-atualizacao">⏳ Até 16 de outubro</span></div>
-
-  <div class="atualizacao"><h4>🎰 Bazar do Drop — Giros e rotações</h4><p>As rotações continuam frequentes. Uma começa em <b>7 de outubro</b> com destaque para a <b>Parede de Gel - Monumento Hokage</b>. Outras já trouxeram Rasengan e itens ninja.</p><span class="status-atualizacao">🔄 Rotações frequentes</span></div>
-
-  <div class="atualizacao"><h4>👽 Próximo ataque — Free Fire x Ben 10</h4><p>Relatos e vazamentos apontam início por volta de <b>15 de outubro de 2026</b>. São esperados bundles de Ben Tennyson e Gwen Tennyson, emotes de transformação como <b>Alien X</b> e <b>Heatblast</b>, skins de MAG-7 e Machete, Jeep Rust-bucket / Grandpa Max's Trailer, Katana Diamond-head e eventos com recompensas grátis, como banner do Omnitrix.</p><p style="margin-top:8px">⚠️ <b>Ainda não é confirmação oficial completa da Garena.</b></p><span class="status-atualizacao">👀 Previsto / aguardando confirmação</span></div>
-
-  <div class="atualizacao"><h4>🏅 Ranked — Próximas temporadas</h4><ul><li><b>CS Ranked Season 39:</b> começou em 1º de outubro.</li><li><b>BR Ranked Season 54:</b> esperada para 1º de novembro.</li></ul><span class="status-atualizacao">📅 Temporadas</span></div>
-
-  <div class="atualizacao"><h4>🎟️ Central de Codiguins — Outubro</h4><p>Vários códigos oficiais foram divulgados para outubro, com recompensas como conjuntos Gateira/Gateiro, Dino, Terror Noturno e outros itens. O código pode expirar ou ter limite de uso.</p><p style="margin-top:8px"><b>Resgate:</b> use o portal oficial de recompensas da Garena.</p><span class="status-atualizacao">🎁 Códigos e recompensas</span></div>
-
-  <div class="atualizacao"><h4>🚀 Depois de outubro — O que vem aí?</h4><p><b>OB56</b> é esperado para dezembro; o <b>Advance Server</b> pode abrir em novembro. Eventos de recarga, Trilha Turbo, Vira-Carta e outros giros continuam rodando normalmente.</p><span class="status-atualizacao">🔮 Próximos conteúdos</span></div>
-
-  <div class="atualizacao"><h4>📌 Resumão — Fique ligado</h4><p><b>Naruto acaba dia 15 → Ben 10 é esperado por volta do dia 15 → Guardiões do Oeste roda o mês todo → novas armas e eventos aleatórios já estão aí → BR Ranked Season 54 é esperada para 1º de novembro.</b></p></div>
-
-  <div class="alerta-fonte"><b>⚠️ Importante:</b> datas, recompensas, vazamentos e conteúdos podem mudar conforme servidor, região ou confirmação oficial da Garena.</div>
+<div class="app">
+<header><div class="brand"><div class="logo">V</div><div><h1>VJK AI</h1><small>NEON INTELLIGENCE</small></div></div><div class="status">● SISTEMA PRONTO</div></header>
+<main>
+<section class="panel chat">
+  <div class="panel-head"><div><strong>✦ CONVERSA</strong><div class="eyebrow">Sua central criativa</div></div><button class="secondary" id="clear">Limpar chat</button></div>
+  <div class="messages" id="messages"><div class="msg assistant">Salve! Eu sou a VJK AI. ✨<br><br>Posso ajudar com ideias, estudos, programação e criação de páginas. Peça algo ou use os atalhos abaixo.</div></div>
+  <div class="tools"><button class="secondary" data-prompt="Crie uma landing page moderna em HTML, CSS e JavaScript.">Criar site</button><button class="secondary" data-prompt="Explique este assunto de forma simples, com exemplos: ">Explicar assunto</button><button class="secondary" data-prompt="Ajude a encontrar e corrigir erros neste código: ">Depurar código</button></div>
+  <form class="composer" id="form"><textarea id="prompt" placeholder="Escreva seu comando para a VJK AI..." required></textarea><button id="send" type="submit">Enviar ↗</button></form>
+  <div class="hint">Dica: para gerar uma página, peça o código completo e depois clique em “Pré-visualizar”.</div>
 </section>
-</div>
-
-<section class="influenciador">
-  <div class="influenciador-icon">🎥🔥</div>
-  <h2>Como se tornar influenciador?</h2>
-  <h3>Influenciador no Free Fire? Veja como ser um parceiro da Garena</h3>
-  <div class="texto-gigante">
-    <p>Ser influenciador de Free Fire não significa apenas ter muitos seguidores. Você precisa construir uma comunidade, produzir conteúdo com frequência, ter identidade própria e mostrar que consegue gerar interesse real em torno do jogo. A Garena possui iniciativas para criadores, mas os requisitos podem variar conforme região, plataforma e campanha.</p>
-    <h4>🎯 1. Comece criando conteúdo</h4><p>Escolha um estilo: gameplay, dicas, notícias, novidades, desafios, transmissões ao vivo, análises, eventos ou entretenimento. O melhor conteúdo é aquele que você consegue manter por bastante tempo.</p>
-    <h4>📱 2. Escolha suas plataformas</h4><p>Use TikTok, YouTube, Instagram ou lives de acordo com onde seu público está. Comece com uma plataforma, aprenda o que funciona e depois distribua os melhores conteúdos em outros lugares.</p>
-    <h4>🚀 3. Qual é a meta?</h4><p>Não existe um único número universal de seguidores que garanta parceria oficial. Foque em crescimento consistente, visualizações, retenção, comentários, compartilhamentos, curtidas e comunidade ativa. Um público engajado vale mais do que números artificiais.</p>
-    <div class="metas"><div><strong>🎬 Conteúdo</strong><span>Publique com frequência e qualidade.</span></div><div><strong>👥 Comunidade</strong><span>Construa um público que acompanhe você.</span></div><div><strong>📈 Crescimento</strong><span>Acompanhe alcance e engajamento.</span></div><div><strong>⭐ Originalidade</strong><span>Crie um estilo próprio.</span></div></div>
-    <h4>🔥 4. O que você precisa fazer?</h4><p>Estude o jogo, acompanhe novidades oficiais, grave, edite, responda sua comunidade e teste formatos. Analise o que deu certo e melhore o próximo vídeo. Crescimento normalmente vem de muitos testes, não de um único vídeo.</p>
-    <h4>💡 5. Tenha identidade própria</h4><p>Seu nome, sua forma de falar, suas edições e seus quadros podem virar sua marca. Aprenda com outros criadores, mas desenvolva seu próprio jeito de criar.</p>
-    <h4>🛡️ 6. Cuide da conta e da reputação</h4><p>Evite trapaças, programas proibidos, golpes, compra de seguidores e engajamento falso. Proteja seus dados e desconfie de quem promete parceria garantida fora dos canais oficiais.</p>
-    <h4>🏆 7. Como chegar a uma oportunidade oficial?</h4><p>Acompanhe os canais oficiais do Free Fire/Garena e fique atento a campanhas, programas e oportunidades para criadores. Quando houver inscrição, siga exatamente as regras e os requisitos publicados naquele momento.</p>
-    <h4>📊 8. Mostre seus resultados</h4><p>Organize visualizações, alcance, média de espectadores, engajamento, crescimento e seus melhores vídeos. Um portfólio ajuda a apresentar seu trabalho profissionalmente.</p>
-    <h4>⚠️ Importante sobre as metas</h4><p>Não trate uma quantidade fixa de seguidores como regra oficial. Os critérios podem mudar por país, plataforma e programa. Sempre confira a oportunidade específica nos canais oficiais.</p>
-    <p class="fonte-oficial"><b>🔎 Regra de ouro:</b> confira sempre as informações diretamente nos canais oficiais da Garena antes de enviar dados ou aceitar propostas.</p>
-  </div>
-  <button class="btn" onclick="mensagem('🎥 Continue criando, construa sua comunidade e acompanhe os canais oficiais da Garena!')">🚀 Quero começar minha jornada</button>
+<section class="panel workspace">
+  <div class="panel-head"><div><strong>⌘ LABORATÓRIO WEB</strong><div class="eyebrow">Editor e pré-visualização isolada</div></div><button class="secondary" id="previewBtn">▶ Pré-visualizar</button></div>
+  <div class="panel-head" style="padding:8px 14px"><div class="tabs"><button class="tab active" data-tab="html">HTML</button><button class="tab" data-tab="css">CSS</button><button class="tab" data-tab="js">JS</button></div><button class="secondary" id="copy">Copiar código</button></div>
+  <textarea class="editor" id="editor" spellcheck="false" aria-label="Editor de código"><!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu projeto</title>
+</head>
+<body>
+  <main>
+    <h1>Meu primeiro projeto ✨</h1>
+    <p>Edite o código e clique em Pré-visualizar.</p>
+  </main>
+</body>
+</html></textarea>
+  <div class="preview-wrap"><div class="preview-head"><span>PREVIEW · EXECUÇÃO ISOLADA</span><span>Atualize para ver as mudanças</span></div><iframe class="preview" id="preview" title="Pré-visualização do projeto" sandbox="allow-scripts"></iframe></div>
 </section>
-
-<section class="jogador-pro">
-  <div class="jogador-icon">🏆🌎</div>
-  <h2>Como se tornar jogador profissional e chegar ao FFWS?</h2>
-  <h3>Do jogador comum ao palco mundial do Free Fire World Series</h3>
-  <div class="texto-gigante">
-    <p>Quer jogar Free Fire profissionalmente e chegar a um campeonato mundial? O caminho é diferente de simplesmente alcançar uma patente alta. Para disputar o cenário profissional, você precisa desenvolver habilidade competitiva, entrar em uma equipe, participar das competições disponíveis e avançar pelas etapas oficiais de classificação.</p>
-    <h4>🎮 1. Fique realmente bom no competitivo</h4><p>Treine mira, movimentação, tomada de decisão, leitura de zona, comunicação, rotações e trabalho em equipe. Estude partidas profissionais e aprenda a jogar sob pressão.</p>
-    <h4>👥 2. Monte uma equipe forte</h4><p>Procure jogadores com funções complementares, horários compatíveis e vontade de treinar. Definam funções, estratégias, comunicação e rotina. Um time organizado pode superar jogadores bons individualmente.</p>
-    <h4>🏅 3. Entre no circuito competitivo</h4><p>Procure torneios, classificatórias e competições oficiais disponíveis na sua região. O formato e os critérios mudam por temporada, então confira sempre os regulamentos oficiais.</p>
-    <h4>🇧🇷 4. Caminho no Brasil</h4><p>O Brasil possui cenário competitivo próprio e etapas do FFWS BR. No calendário de 2026, a Garena anunciou FFWS BR Split 1 e Split 2. Acompanhar o calendário brasileiro é essencial para saber quais oportunidades estão abertas.</p>
-    <h4>🌎 5. Como chegar ao mundial?</h4><p>Você não se torna “jogador mundial” por uma inscrição isolada. A equipe precisa conquistar resultados e vagas de acordo com o sistema competitivo vigente. Em 2026, a Garena ampliou o FFWS Global Finals para 24 equipes.</p>
-    <h4>💪 6. Treine como profissional</h4><p>Tenha rotina de treino, análise de replays, estudo de adversários e partidas completas com seu time. Depois de cada sessão, identifique erros de posicionamento, comunicação, rotação e tomada de decisão.</p>
-    <h4>🧠 7. Mentalidade também conta</h4><p>Competição exige disciplina. Aprenda com derrotas, receba críticas, trabalhe em equipe e mantenha jogo limpo. Profissionalismo é parte da carreira.</p>
-    <h4>📹 8. Faça seu nome aparecer</h4><p>Registre campeonatos, resultados e melhores partidas. Conteúdo pode ajudar a construir comunidade e visibilidade, mas não substitui desempenho competitivo.</p>
-    <h4>🏆 9. Entenda o que é ser jogador oficial</h4><p>Patente alta ou vitória em campeonato pequeno não garante status profissional. O caminho passa por equipes, competições e regras da temporada. Para chegar ao palco mundial, avance no ecossistema competitivo por resultados e classificações.</p>
-    <h4>🌐 10. Pense grande, mas comece pequeno</h4><p>O objetivo pode ser uma final mundial, mas a jornada começa no próximo treino. Comece por campeonatos da sua região, construa uma equipe organizada, melhore e acompanhe as oportunidades oficiais.</p>
-    <div class="passos-pro"><div><strong>1️⃣ Treine</strong><span>Melhore mecânica e estratégia.</span></div><div><strong>2️⃣ Monte seu time</strong><span>Encontre jogadores comprometidos.</span></div><div><strong>3️⃣ Compita</strong><span>Entre nas oportunidades oficiais.</span></div><div><strong>4️⃣ Classifique</strong><span>Busque resultados para avançar.</span></div><div><strong>5️⃣ Chegue ao topo</strong><span>Busque etapas regionais e internacionais.</span></div></div>
-    <p class="fonte-oficial"><b>🌎 Resumo:</b> para chegar ao FFWS, treine, forme uma equipe, dispute competições, acompanhe regulamentos e busque classificação por desempenho. As regras podem mudar a cada temporada.</p>
-  </div>
-  <button class="btn" onclick="mensagem('🏆 Treine, monte seu time e acompanhe as competições oficiais do Free Fire!')">🌎 Quero chegar ao FFWS</button>
-</section>
-
-<div class="botao-atualizacoes" onclick="abrirAtualizacoes()">
-  <div class="botao-atualizacoes-icon">🚀</div>
-  <h2>Próximas atualizações</h2>
-  <span>CLIQUE PARA VER AS ATUALIZAÇÕES</span>
+</main>
+<footer>VJK AI · Mantenha sua chave de API privada. Código da prévia roda em um ambiente isolado.</footer>
 </div>
-
-<footer>Alerta Free Fire © 2026<br>Aplicativo independente e não oficial.</footer>
-<div class="toast" id="toast"></div>
-
 <script>
-const dataHalloween=new Date("2026-10-31T00:00:00").getTime();
-function atualizarContagem(){
- const d=dataHalloween-new Date().getTime();
- if(d<=0){['dias','horas','minutos','segundos'].forEach(id=>document.getElementById(id).innerText='00');return}
- document.getElementById('dias').innerText=String(Math.floor(d/86400000)).padStart(2,'0');
- document.getElementById('horas').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');
- document.getElementById('minutos').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');
- document.getElementById('segundos').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0');
+const $ = (s) => document.querySelector(s);
+const messagesEl = $("#messages"), promptEl = $("#prompt"), sendBtn = $("#send");
+let history = [], activeTab = "html";
+const code = {html: $("#editor").value, css: "body{font-family:system-ui;padding:2rem;color:#17152a}h1{color:#7c3aed}", js: "console.log('VJK AI pronta!');"};
+function renderMessage(role, content) {
+  const el = document.createElement("div");
+  el.className = "msg " + role;
+  // Text nodes keep model output from being interpreted as HTML in the chat.
+  el.textContent = content;
+  messagesEl.appendChild(el); messagesEl.scrollTop = messagesEl.scrollHeight;
 }
-setInterval(atualizarContagem,1000); atualizarContagem();
-function abrirAtualizacoes(){document.getElementById('inicio').style.display='none';document.getElementById('eventos').style.display='none';document.getElementById('atualizacoes').style.display='block';window.scrollTo(0,0)}
-function voltarAtualizacoes(){document.getElementById('atualizacoes').style.display='none';document.getElementById('inicio').style.display='block';window.scrollTo(0,0)}
-function abrirEventos(){document.getElementById('inicio').style.display='none';document.getElementById('eventos').style.display='block';window.scrollTo(0,0)}
-function voltar(){document.getElementById('eventos').style.display='none';document.getElementById('inicio').style.display='block';window.scrollTo(0,0)}
-function filtrar(tipo,botao){
- document.querySelectorAll('.filtro').forEach(b=>b.classList.remove('ativo'));botao.classList.add('ativo');
- document.querySelectorAll('.evento').forEach(e=>e.style.display=(tipo==='todos'||e.dataset.tipo===tipo)?'block':'none');
+function extractCode(text) {
+  const match = text.match(/```(?:html)?\s*([\s\S]*?)```/i);
+  if (match) { code.html = match[1].trim(); if (activeTab === "html") $("#editor").value = code.html; }
 }
-function acompanhar(nome){mensagem('🔔 Você está acompanhando: '+nome)}
-function mensagem(texto){const t=document.getElementById('toast');t.innerText=texto;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
-
-function notificacoes(){
- if(!('Notification' in window)){mensagem('Seu navegador não suporta notificações.');return}
- Notification.requestPermission().then(p=>{
-  if(p==='granted'){new Notification('🎃 Alerta Free Fire',{body:'As notificações do aplicativo foram ativadas!'});mensagem('🔔 Notificações ativadas!')}
-  else mensagem('⚠️ Permissão não concedida.')
- })
-}
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = promptEl.value.trim(); if (!text) return;
+  history.push({role:"user", content:text}); renderMessage("user", text);
+  promptEl.value = ""; sendBtn.disabled = true; sendBtn.textContent = "…";
+  try {
+    const r = await fetch("/api/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-20)})});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Falha ao conversar com a IA.");
+    history.push({role:"assistant", content:data.reply}); renderMessage("assistant", data.reply); extractCode(data.reply);
+  } catch(err) { renderMessage("assistant", "Não consegui conectar: " + err.message); }
+  finally { sendBtn.disabled = false; sendBtn.textContent = "Enviar ↗"; promptEl.focus(); }
+});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{promptEl.value=b.dataset.prompt;promptEl.focus()}));
+$("#clear").addEventListener("click",()=>{history=[];messagesEl.innerHTML="";renderMessage("assistant","Conversa limpa. Qual será a próxima criação? ✨")});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+  code[activeTab]=$("#editor").value; activeTab=b.dataset.tab;
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  $("#editor").value=code[activeTab];
+}));
+$("#editor").addEventListener("input",()=>code[activeTab]=$("#editor").value);
+$("#previewBtn").addEventListener("click",()=>{
+  code[activeTab]=$("#editor").value;
+  const html = code.html.replace("</head>", `<style>${code.css}</style></head>`).replace("</body>", `<script>${code.js.replace(/<\/script/gi,"<\\/script")}<\/script></body>`);
+  $("#preview").srcdoc=html;
+});
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#editor").value);$("#copy").textContent="Copiado ✓";setTimeout(()=>$("#copy").textContent="Copiar código",1300)}catch{$("#copy").textContent="Falhou"}});
+$("#previewBtn").click();
 </script>
 </body>
-  </html>
+</html>
